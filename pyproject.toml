@@ -32,6 +32,12 @@ package = true
 [tool.hatch.build.targets.wheel]
 packages = ["portfolio_manifest"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"manifests/example.yaml" = "portfolio_manifest/_assets/manifests/example.yaml"
+"schemas/manifest.schema.json" = "portfolio_manifest/_assets/schemas/manifest.schema.json"
+"templates/snapshot.md.j2" = "portfolio_manifest/_assets/templates/snapshot.md.j2"
+"reports/2026-W34.md" = "portfolio_manifest/_assets/reports/2026-W34.md"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

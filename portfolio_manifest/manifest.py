@@ -7,6 +7,7 @@ from typing import Any
 
 import yaml
 from jsonschema import ValidationError, validate
+from portfolio_manifest.assets import ASSET_ROOT
 
 SUPPORTED_CONTRACTS = (
     "decision-schema",
@@ -41,7 +42,7 @@ class Manifest:
         return [r.name for r in self.repos]
 
 
-_SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schemas" / "manifest.schema.json"
+_SCHEMA_PATH = ASSET_ROOT / "schemas" / "manifest.schema.json"
 
 
 class ManifestError(Exception):

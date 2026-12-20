@@ -4,8 +4,9 @@ from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader
+from portfolio_manifest.assets import ASSET_ROOT
 
-_TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "templates"
+_TEMPLATE_DIR = ASSET_ROOT / "templates"
 
 
 def render_markdown(snapshot: dict[str, Any]) -> str:

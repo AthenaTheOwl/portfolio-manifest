@@ -11,10 +11,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from portfolio_manifest.assets import ASSET_ROOT
+from portfolio_manifest.score import compute_drift_score
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-REPORTS_DIR = REPO_ROOT / "reports"
+REPORTS_DIR = ASSET_ROOT / "reports"
 
 # a check row is signal only if it is not one of the skeleton placeholders.
 # the skeleton checks emit a fixed "skeleton, not yet implemented" note.
@@ -167,6 +167,19 @@ def _bar(score: int, worst: int, width: int = 12) -> str:
     return "#" * filled + "." * (width - filled)
 
 
+def _score_notes(digest: Digest) -> list[str]:
+    notes = []
+    from_checks = 0
+    for repo in digest.repos:
+        row_score = compute_drift_score({"status": check.status} for check in repo.checks)
+        from_checks += row_score
+        if row_score != repo.drift_score:
+            notes.append(f"{repo.name} records {repo.drift_score}, its contract rows score {row_score}")
+    if digest.drift_total != from_checks:
+        notes.append(f"recorded total {digest.drift_total}, contract rows score {from_checks}")
+    return notes
+
+
 def render_show(digest: Digest) -> str:
     """ranked, readable plaintext: a table plus one headline finding."""
     lines: list[str] = []
@@ -218,6 +231,35 @@ def render_show(digest: Digest) -> str:
             f"note: {skeleton_warns} of the warnings are skeleton placeholders (not signal)."
         )
 
+    for note in _score_notes(digest):
+        lines.append(f"score check: {note}")
+    return "\n".join(lines)
+
+
+def render_changes(before: Digest, after: Digest) -> str:
+    if before.manifest_id != after.manifest_id:
+        raise ValueError("reports belong to different manifests")
+
+    def outcomes(digest: Digest) -> dict[tuple[str, str], str]:
+        return {
+            (repo.name, check.contract): check.status
+            for repo in digest.repos for check in repo.checks if not check.is_skeleton
+        }
+
+    old, new = outcomes(before), outcomes(after)
+    lines = [f"{before.manifest_id}: {before.iso_week} -> {after.iso_week}",
+             f"total drift: {before.drift_total} -> {after.drift_total} (includes skeleton warnings)",
+             "implemented contract status changes:"]
+    for repo, contract in sorted(old.keys() | new.keys()):
+        key = (repo, contract)
+        prior, current = old.get(key, "unobserved"), new.get(key, "unobserved")
+        if prior != current:
+            lines.append(f"  {repo} | {contract} | {prior} -> {current}")
+    if len(lines) == 3:
+        lines.append("  none")
+    for label, digest in (("before", before), ("after", after)):
+        for note in _score_notes(digest):
+            lines.append(f"{label} score check: {note}")
     return "\n".join(lines)
 
 

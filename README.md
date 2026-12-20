@@ -51,11 +51,14 @@ real findings (2):
 
 headline: dream-ledger carries the most drift (7); its sharpest signal is decision-freshness (fail).
 note: 12 of the warnings are skeleton placeholders (not signal).
+score check: athena-site records 5, its contract rows score 4
+score check: recorded total 19, contract rows score 18
 ```
 
 `show` reads the latest committed snapshot under `reports/`, ranks repos by drift,
 strips the skeleton placeholders out of the signal, and stamps a one-line headline.
-Read-only and offline.
+The bundled example has the label W34 and a June 22 generation timestamp. It is
+a fixture. To see how the declared dates score today, run the audit below.
 
 ## Live demo
 
@@ -88,13 +91,24 @@ own tree.
 ```
 python -m portfolio_manifest show
 python -m portfolio_manifest validate --manifest manifests/example.yaml
-python -m portfolio_manifest audit --manifest manifests/example.yaml --out reports/2026-W34.md
+python -m portfolio_manifest audit --manifest manifests/example.yaml --iso-week 2026-W51 --out scratch/portfolio-audit.md
+python -m portfolio_manifest show scratch/portfolio-audit.md
+python -m portfolio_manifest show scratch/portfolio-audit.md --against reports/2026-W34.md
 ```
 
 `validate` checks the manifest against the schema and confirms each declared contract
 has a check module on disk. `audit` runs every check, writes the Markdown snapshot,
-and prints the per-repo drift score. Spec 0002 lands the real `git clone` walker; for
-now v0.1 reads from per-repo fixtures under `tests/fixtures/repos/`.
+and prints the per-repo drift score. The week argument labels your report. The
+freshness check uses the date you run it. The banlist check compares the
+per-repo version declared in the manifest with the portfolio's expected version.
+Both checks read declarations. A new audit of the example can give a different
+score from the historical snapshot because those declared dates have aged.
+
+To check a repair, save the first audit, update a declaration to match a verified
+change, and audit again to a second file. Run `show after.md --against before.md`.
+Correcting the example decision store's declared banlist version moves that
+check from fail to pass and removes three drift points. The comparison labels
+checks added or removed from coverage as `unobserved`.
 
 ## Layout
 

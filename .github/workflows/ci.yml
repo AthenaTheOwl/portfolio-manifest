@@ -25,6 +25,15 @@ jobs:
       - name: pytest
         run: python -m uv run --with pytest pytest -q
 
+      - name: run the installed CLI outside the checkout
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          portfolio-manifest validate
+          portfolio-manifest show
+          portfolio-manifest audit --manifest "$GITHUB_WORKSPACE/manifests/example.yaml" --iso-week 2026-W51 --out audit.md
+          portfolio-manifest show audit.md --against "$GITHUB_WORKSPACE/reports/2026-W34.md"
+
       - name: compile python surfaces
         run: |
           python - <<'PY'

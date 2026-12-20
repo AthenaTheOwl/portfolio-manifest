@@ -4,14 +4,14 @@ from pathlib import Path
 
 import click
 
-from portfolio_manifest.digest import build_show_text
+from portfolio_manifest.assets import ASSET_ROOT
+from portfolio_manifest.digest import Digest, latest_report_path, parse_report, render_changes, render_show
 from portfolio_manifest.manifest import ManifestError, load_manifest
 from portfolio_manifest.report import render_markdown
 from portfolio_manifest.snapshot import build_snapshot
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MANIFEST = REPO_ROOT / "manifests" / "example.yaml"
+DEFAULT_MANIFEST = ASSET_ROOT / "manifests" / "example.yaml"
 
 
 @click.group()
@@ -37,14 +37,34 @@ def validate_cmd(manifest_path: Path | None) -> None:
     click.echo(f"validate: ok ({path.name})")
 
 
+def _read_report(path: Path) -> Digest:
+    try:
+        digest = parse_report(path)
+        if "?" in (digest.manifest_id, digest.iso_week, digest.generated_at):
+            raise ValueError("missing audit front matter")
+    except (OSError, ValueError) as exc:
+        raise click.ClickException(f"cannot read audit report {path}: {exc}") from exc
+    return digest
+
+
 @main.command("show")
-def show_cmd() -> None:
-    """print a ranked, readable view of the latest committed weekly snapshot."""
-    text, path = build_show_text()
+@click.argument("report", required=False, type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--against", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+              help="Compare this report's contract verdicts with an earlier report.")
+def show_cmd(report: Path | None, against: Path | None) -> None:
+    """Read a saved audit report, defaulting to the latest bundled snapshot."""
+    path = report or latest_report_path()
     if path is None:
         click.echo("show: no report found under reports/ — run `audit` first.", err=True)
         raise SystemExit(1)
-    click.echo(text)
+    digest = _read_report(path)
+    if against is None:
+        click.echo(render_show(digest))
+        return
+    try:
+        click.echo(render_changes(_read_report(against), digest))
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from exc
 
 
 @main.command("audit")
