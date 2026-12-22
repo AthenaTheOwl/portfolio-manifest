@@ -13,12 +13,12 @@ green checkmark, because no checkmark was ever pointed at decisions. Nobody adde
 up, so nobody saw it.
 
 portfolio-manifest adds it up. Each tracked repo declares its artifact contracts in
-a manifest — decision schema version, spec schema version, dream schema version,
+a manifest: decision schema version, spec schema version, dream schema version,
 voice-lint banlist version. The runner walks the manifest, checks every repo against
 what it claimed, scores the drift, and writes one health snapshot. The manifest is
 the contract, the runner is the script, the snapshot is the receipt.
 
-v0.1 ships two contracts that do real work — `decision-freshness` and
+v0.1 ships two contracts that do real work: `decision-freshness` and
 `voice-lint-banlist`. The other four are honest skeletons that emit `warn` until
 spec 0002 fills them in. The full live state is in [STATUS.md](STATUS.md).
 
@@ -64,7 +64,7 @@ a fixture. To see how the declared dates score today, run the audit below.
 
 A Streamlit page renders the same committed snapshot as an interactive cross-repo
 health view: repos ranked by drift, a toggle to hide the skeleton-only repos, and the
-headline finding. It reads `reports/*.md` directly — no network, no secrets.
+headline finding. It reads `reports/*.md` directly, with no network, no secrets.
 
 ```
 pip install -r requirements.txt

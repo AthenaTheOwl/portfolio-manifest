@@ -1,4 +1,4 @@
-# Requirements — 0002 Design
+# Requirements: 0002 Design
 
 Numbered requirements for filling out the four skeleton checks,
 landing the real walker, and shipping a cross-snapshot drift ledger.

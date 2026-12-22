@@ -1,4 +1,4 @@
-# AGENTS.md — portfolio-manifest
+# AGENTS.md: portfolio-manifest
 
 Operating contract for AI agents working in this repo. Conventions
 match the AthenaTheOwl portfolio so an agent already trained on
@@ -43,9 +43,9 @@ Planned local gates before pushing:
 - `pytest`
 - `voice_lint.py` on `reports/*.md`
 - `spec_check.py` against `specs/`
-- `validate_manifests.py` — every manifest validates and every
+- `validate_manifests.py`: every manifest validates and every
   declared check exists as a module
-- `validate_snapshots.py` — every snapshot validates against the
+- `validate_snapshots.py`: every snapshot validates against the
   snapshot schema
 
 ## Out of scope

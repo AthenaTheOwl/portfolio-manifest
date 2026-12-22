@@ -1,4 +1,4 @@
-# Design — 0002 Design
+# Design: 0002 Design
 
 ## What changes from 0001
 
@@ -57,7 +57,7 @@ snapshot exists for the manifest, no events are emitted.
 
 Why JSONL instead of one MD per week: a Markdown ledger would
 require parsing tables to compute trends. JSONL keeps the trend
-view trivial — grep, group, count.
+view trivial: grep, group, count.
 
 ## Calibration
 

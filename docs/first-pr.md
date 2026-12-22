@@ -2,7 +2,7 @@
 
 The literal first PR after this scaffold. The goal is the schemas,
 the example manifest, and the decision record closing the contract
-set — no runtime yet.
+set, with no runtime yet.
 
 ## Files this PR adds
 
