@@ -20,7 +20,7 @@ not, what is next." Updated each cut.
   one day in the future fails as future-dated) and
   `voice-lint-banlist` (compares declared banlist hash to the
   manifest's pinned hash). The other four return `warn` with
-  a "skeleton, not yet implemented" note — explicit by R-PM-007.
+  a "skeleton, not yet implemented" note (explicit by R-PM-007).
 - The first weekly snapshot is checked in at `reports/2026-W34.md`.
   It is the first row of the cross-repo ledger and the artifact a
   reviewer reads to judge whether v0.1 is useful.

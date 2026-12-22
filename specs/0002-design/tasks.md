@@ -1,9 +1,9 @@
-# Tasks — 0002 Design
+# Tasks: 0002 Design
 
 Tasks for spec 0002, ordered for the first three PRs after the
 v0.1 cut.
 
-## PR 4 — Real walker
+## PR 4: Real walker
 
 - [ ] Implement `git clone --depth 1` in `walker.ensure_local`
 - [ ] Add `--offline` flag wired through to the walker
@@ -12,7 +12,7 @@ v0.1 cut.
 - [ ] Add walker tests against a local fixture repo (use
       `tmp_path` and `git init`)
 
-## PR 5 — Real checks
+## PR 5: Real checks
 
 - [ ] Implement `decision-schema` against `<repo>/decisions/_meta.yaml`
 - [ ] Implement `spec-schema` against `<repo>/specs/_meta.yaml`
@@ -23,7 +23,7 @@ v0.1 cut.
 - [ ] Regenerate `reports/2026-W34.md` (or land 2026-W35 with
       real numbers)
 
-## PR 6 — Drift ledger and calibration
+## PR 6: Drift ledger and calibration
 
 - [ ] Append-only writer for `reports/_drift.jsonl`
 - [ ] Discover previous snapshot from `reports/` and diff

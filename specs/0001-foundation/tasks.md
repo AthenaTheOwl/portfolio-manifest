@@ -1,9 +1,9 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Checkbox tasks ordered for the first two to three PRs after the
 scaffold.
 
-## PR 1 — Schemas and example manifest
+## PR 1: Schemas and example manifest
 
 - [ ] Write `schemas/manifest.schema.json` per R-PM-001
 - [ ] Write `schemas/snapshot.schema.json` per R-PM-004
@@ -13,7 +13,7 @@ scaffold.
 - [ ] Add `scripts/validate_schemas.py` skeleton
 - [ ] Add `scripts/validate_manifests.py` skeleton
 
-## PR 2 — Walker and check module skeletons
+## PR 2: Walker and check module skeletons
 
 - [ ] Implement `src/portfolio_manifest/walker.py` (clone or fetch
       into `.cache/`)
@@ -24,7 +24,7 @@ scaffold.
 - [ ] Wire CLI entry: `python -m portfolio_manifest validate`
 - [ ] Add `scripts/voice_lint.py` skeleton
 
-## PR 3 — Snapshot renderer and first snapshot
+## PR 3: Snapshot renderer and first snapshot
 
 - [ ] Implement `src/portfolio_manifest/snapshot.py`
 - [ ] Add `templates/snapshot.md.j2`

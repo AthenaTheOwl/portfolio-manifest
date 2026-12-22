@@ -1,4 +1,4 @@
-# Acceptance — 0002 Design
+# Acceptance: 0002 Design
 
 "v0.2 done" means the following hold simultaneously.
 

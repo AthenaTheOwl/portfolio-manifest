@@ -1,4 +1,4 @@
-# PortfolioManifest — Product brief
+# PortfolioManifest: Product brief
 
 Operator-facing brief. The marketing pitch lives in `README.md`; this
 doc is what the person responsible for running the audit reads before
@@ -35,8 +35,8 @@ honour are actually current". That is the gap.
 
 ## v0 success criterion
 
-A single command — `python -m portfolio_manifest audit --manifest
-manifests/example.yaml --out reports/<iso-week>.md` — produces a
+A single command (`python -m portfolio_manifest audit --manifest
+manifests/example.yaml --out reports/<iso-week>.md`) produces a
 Markdown snapshot that:
 
 1. Lists every tracked repo with one row per contract.
@@ -44,7 +44,7 @@ Markdown snapshot that:
 3. Sums a drift score per repo using the 1:3 weight (warn:fail)
    pinned in DEC-PM-002.
 4. Reads in under thirty seconds.
-5. Names at least one real signal — not just skeleton warnings —
+5. Names at least one real signal, not just skeleton warnings,
    so the snapshot is worth checking in.
 
 v0.1 ships with two of six contracts doing real work

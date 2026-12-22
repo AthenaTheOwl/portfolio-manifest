@@ -8,7 +8,7 @@ narrative is in `docs/system-map.md`; this doc is the why.
 
 Multi-repo orgs accumulate contract drift the same way they
 accumulate any other drift: nobody sees the whole picture each
-week. The fix is not a new tool per contract — it is a single
+week. The fix is not a new tool per contract. It is a single
 weekly artifact that names the drift in numbers.
 
 The artifact is the snapshot under `reports/<iso-week>.md`. The
@@ -75,7 +75,7 @@ this week". The score column is "this is still bad."
 The drift weights are pinned in DEC-PM-002 until the calibration
 script (spec 0002, R-PM-016) recommends a change. Calibration
 runs whenever the cumulative drift ledger has more than thirteen
-weeks of data — roughly one quarter. The cadence is quarterly,
+weeks of data, roughly one quarter. The cadence is quarterly,
 not weekly, on purpose: a weekly recalibration would chase noise.
 
 ## When to add a contract
@@ -117,5 +117,5 @@ it; nothing else should.
    schema, the score weights, and the drift differ all key off
    the status enum.
 
-Anything else — a new repo in a manifest, a new manifest, a
-weekly snapshot — is a normal cut and does not edit this doc.
+Anything else (a new repo in a manifest, a new manifest, a
+weekly snapshot) is a normal cut and does not edit this doc.
